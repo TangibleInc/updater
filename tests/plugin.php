@@ -3,6 +3,7 @@
  * Plugin Name: Test plugin
  * Description: Plugin description
  * Version: 1.0.0
+ * Update URI: https://updater.tangible.one/test-plugin
  */
 use tangible\framework;
 use tangible\updater;
