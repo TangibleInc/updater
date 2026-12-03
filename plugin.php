@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tangible Updater module
  * Description: Updater for Tangible plugins and themes
- * Version: 2026.10.14
+ * Version: 2026.12.3
  * GitHub URI: TangibleInc/updater
  * Text Domain: tangible-updater
  * Domain Path: /languages
