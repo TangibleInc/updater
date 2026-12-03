@@ -22,7 +22,7 @@ class Basic_TestCase extends \WP_UnitTestCase {
       'title'          => $name,
       'setting_prefix' => str_replace('-', '_', $name),
       'version'        => '0.0.0',
-      'file_path'      => __DIR__ . '../plugin.php',
+      'file_path'      => __DIR__ . '/../plugin.php',
     ]);
   }
 
@@ -42,7 +42,7 @@ class Basic_TestCase extends \WP_UnitTestCase {
 
     updater\register_plugin([
       'name' => $name,
-      'file' => __DIR__ . '../plugin.php',
+      'file' => __DIR__ . '/../plugin.php',
     ]);
 
     $this->assertTrue( isset(updater::$instance->update_checkers[ $name ]) );
