@@ -44,6 +44,21 @@ export default {
 }
 ```
 
+## Who it is for
+
+Plugins distributed through tangible.one, free or licensed. **Not** plugins hosted on WordPress.org: the directory serves their updates, and Plugin Check rejects update-checker code in their zip whether or not it runs (`plugin_updater_detected`). Don't install this module in one; leave it out of `tangible.config.js` and `composer.json`.
+
+A plugin that uses it declares that in its header, with WordPress's `Update URI` (5.8+) naming a tangible.one host:
+
+```php
+/**
+ * Plugin Name: Example Plugin
+ * Update URI: https://updater.tangible.one/example-plugin
+ */
+```
+
+Core then stops asking WordPress.org about the plugin, so a directory plugin with the same slug can't replace it. The updater registers a plugin without the header for now, with a `_doing_it_wrong()` notice under `WP_DEBUG`; a later release will register only plugins that declare it (#31).
+
 ## Use
 
 After loading the updater, its newest version instance is ready on `plugins_loaded` action.
