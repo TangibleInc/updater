@@ -5,7 +5,8 @@ Plugin and theme updater module
 Based on:
 
 - [Plugin update checker](https://github.com/YahnisElsts/plugin-update-checker/)
-- [WP Update Server](https://github.com/YahnisElsts/wp-update-server/)
+
+Updates and licenses are served by [tangible.one](https://tangible.one).
 
 #### Source code
 
@@ -103,23 +104,29 @@ add_action('plugins_loaded', function() {
 
 ### Cloud
 
-Optionally set the property `cloud_id` to pass additional parameters to the update server.
+Optionally set the property `cloud_id` to pass additional parameters to tangible.one.
 
 ```php
 updater\register_plugin([
   'name' => $plugin->name,
   'file' => __FILE__,
   'cloud_id' => '',       // Plugin ID (Required)
-  'updater_url' => '',    // Update server URL (Optional)
+  'updater_url' => '',    // Update URL (Optional)
   'activation_url' => '', // License activation URL (Optional)
 ]);
+```
+
+With `cloud_id` set, both URLs default to `https://api.tangible.one/api/edd`. To point a site at staging or a local environment, define `TANGIBLE_CLOUD_URL` in `wp-config.php`:
+
+```php
+define('TANGIBLE_CLOUD_URL', 'https://api.staging.tangible.one/api/edd');
 ```
 
 ### Licensing
 
 This feature requires a plugin to be registered with the [Framework](https://github.com/tangibleinc/framework) module, which adds a plugin settings page.
 
-The plugin needs to register a settings tab for the user to enter a license key. The saved value is passed in the request to the update server.
+The plugin needs to register a settings tab for the user to enter a license key. The saved value is passed in the request to tangible.one.
 
 ```php
 use tangible\framework;
