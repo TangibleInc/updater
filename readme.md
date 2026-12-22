@@ -78,7 +78,7 @@ add_action('plugins_loaded', function() {
 });
 ```
 
-Register the plugin with its name and file path.
+Register the plugin with its name and file path. Updates come from `https://api.tangible.one/api/edd`, which knows the plugin by `name`: that has to be its asset slug on tangible.one, unless the plugin sets `cloud_id` (below). A plugin that isn't published there gets no updates.
 
 ### Framework
 
