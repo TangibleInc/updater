@@ -1,6 +1,6 @@
 {
   "name": "tangible-updater",
-  "version": "2026.12.3",
+  "version": "2026.12.22",
   "type": "module",
   "description": "Updater module for plugins and themes",
   "homepage": "https://github.com/tangibleinc/updater",

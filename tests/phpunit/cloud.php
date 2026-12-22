@@ -74,6 +74,36 @@ class Cloud_TestCase extends \WP_UnitTestCase {
     $this->assertEquals($expected, $checker->metadataUrl);
   }
 
+  function test_a_plugin_without_a_cloud_id_asks_tangible_one() {
+    $name = 'no-cloud-id';
+    updater\register_plugin([
+      'name' => $name,
+      'file' => __DIR__ . '/../plugin.php',
+    ]);
+
+    // The retired updater.tangible.one doesn't resolve any more (#36).
+    // As with a cloud_id, TANGIBLE_CLOUD_URL points a site elsewhere.
+    $this->assertSame(
+      ( defined( 'TANGIBLE_CLOUD_URL' ) ? TANGIBLE_CLOUD_URL : 'https://api.tangible.one/api/edd' )
+        . '?action=get_metadata&slug=' . $name,
+      updater::$instance->update_checkers[ $name ]->metadataUrl
+    );
+  }
+
+  function test_a_plugins_own_update_url_still_wins() {
+    $name = 'own-update-url';
+    updater\register_plugin([
+      'name' => $name,
+      'file' => __DIR__ . '/../plugin.php',
+      'updater_url' => 'https://updates.example.com',
+    ]);
+
+    $this->assertSame(
+      'https://updates.example.com?action=get_metadata&slug=' . $name,
+      updater::$instance->update_checkers[ $name ]->metadataUrl
+    );
+  }
+
   function test_license_page() {
     $plugin = $this->register_with_framework();
     updater\register_plugin($plugin);

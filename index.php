@@ -12,9 +12,11 @@ if ( ! class_exists( 'tangible\\updater' ) ) {
 ( require __DIR__ . '/module-loader.php' )(new class() extends \StdClass {
 
   public $name = 'tangible_plugin_updater';
-  public $version = '20261203'; // Automatically updated with npm run version
+  public $version = '20261222'; // Automatically updated with npm run version
 
-  public $server_url = 'https://updater.tangible.one';
+  // Where a plugin without its own `updater_url` asks for updates. A site points
+  // it elsewhere with TANGIBLE_CLOUD_URL in wp-config.php.
+  public $server_url = 'https://api.tangible.one/api/edd';
   public $update_checkers = [];
   public $license_key_setting_field = 'license_key';
   public $license_status_setting_field = 'status_key';
@@ -22,6 +24,9 @@ if ( ! class_exists( 'tangible\\updater' ) ) {
   function load() {
     updater::$instance = $this;
     $this->url = plugins_url( '/', __FILE__ );
+    if ( defined( 'TANGIBLE_CLOUD_URL' ) ) {
+      $this->server_url = TANGIBLE_CLOUD_URL;
+    }
 
     // The updater's own strings (license page and notices) are in the
     // tangible-updater domain, translated in languages/. As in the framework,
